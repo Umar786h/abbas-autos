@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-obsidian text-chrome font-body antialiased;
+  background-image:
+    radial-gradient(60rem 60rem at 82% -8%, rgba(164, 75, 255, 0.14), transparent 60%),
+    radial-gradient(50rem 50rem at -10% 15%, rgba(255, 61, 203, 0.10), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #A44BFF;
+  color: #0C0814;
+}
+
+@layer components {
+  .container-lux {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .glass {
+    @apply border border-white/10 bg-white/[0.035] backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-white/10 bg-graphite/70 backdrop-blur-2xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian;
+  }
+
+  .btn-gold {
+    @apply btn bg-violet-sheen bg-[length:200%_auto] text-white shadow-violet-glow hover:bg-[position:right_center] hover:shadow-magenta-glow;
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/15 text-chrome hover:border-violet/70 hover:text-white;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.35em] text-violet-light;
+  }
+
+  .heading-display {
+    @apply font-display font-semibold tracking-tight text-white;
+  }
+
+  .card-lux {
+    @apply glass rounded-2xl transition-all duration-500 hover:border-violet/50 hover:shadow-lux;
+  }
+
+  .gold-text {
+    @apply bg-violet-sheen bg-[length:200%_auto] bg-clip-text text-transparent animate-sheen;
+  }
+
+  .neon-ring {
+    box-shadow: 0 0 0 1px rgba(164, 75, 255, 0.35), 0 0 30px -6px rgba(164, 75, 255, 0.5);
+  }
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0C0814; }
+::-webkit-scrollbar-thumb { background: #2A2440; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #A44BFF; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
